@@ -1,11 +1,15 @@
 const sanityClient = require('@sanity/client');
 
+if (!process.env.SANITY_API_TOKEN) {
+  throw new Error('Set SANITY_API_TOKEN before running this maintenance script.');
+}
+
 const client = sanityClient({
   projectId: 'l3wd7476',
   dataset: 'production',
   useCdn: false,
   apiVersion: '2022-02-01',
-  token: process.env.SANITY_AUTH_TOKEN || 'skC9HZmyj3pbJxiBPwv90Jo5hHgytebCk8X9bpWouQDr72z7026mfAp0WtVWkkTjMIeCha1GJHmmk0mlK4jbjpFkoXMTjvIy8BJjffkGJvqle2bwqK6oiMn7LRPCyHU0Jyq1V0CLIgaiM8Gd9aXGbPuUxs0BkxO7vTaIvaCUxCPGrKVIBwkG'
+  token: process.env.SANITY_AUTH_TOKEN || process.env.SANITY_API_TOKEN
 });
 
 async function removeDuplicates() {

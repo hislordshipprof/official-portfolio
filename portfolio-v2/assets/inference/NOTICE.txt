@@ -1,0 +1,14 @@
+On-device Mini Ben inference assets
+
+FLAN-T5 Small by Google, ONNX export by Xenova.
+https://huggingface.co/google/flan-t5-small
+https://huggingface.co/Xenova/flan-t5-small/tree/01731f8
+Apache License 2.0. See LICENSE-Apache-2.0.txt.
+
+Transformers.js 2.17.2 by Xenova and contributors.
+https://github.com/huggingface/transformers.js/tree/2.17.2
+Apache License 2.0. See LICENSE-Apache-2.0.txt.
+
+ONNX Runtime Web 1.14.0 by Microsoft and contributors.
+https://github.com/microsoft/onnxruntime/tree/v1.14.0
+MIT License. See LICENSE-ONNX-Runtime.txt.

@@ -114,19 +114,13 @@ Create a `.env` file in the `frontend_react` directory:
 REACT_APP_SANITY_PROJECT_ID=your_project_id_here
 REACT_APP_SANITY_DATASET=production
 REACT_APP_SANITY_API_VERSION=2022-02-01
-REACT_APP_SANITY_TOKEN=your_sanity_token_here
 ```
 
 **How to get your Sanity credentials:**
 1. **Project ID:** Found in your Sanity dashboard URL or project settings
 2. **Dataset:** Usually `production` (default)
 3. **API Version:** Use `2022-02-01` or latest stable version
-4. **Token:** Create in Sanity Dashboard → API → Tokens (needs Editor permissions)
-
-**For Production Deployment:**
-- Set these environment variables in your hosting platform (Vercel, Netlify, etc.)
-- Never expose tokens in client-side code
-- Use read-only tokens when possible
+The legacy browser reads the public dataset anonymously. For local Sanity maintenance scripts, supply a server-side `SANITY_API_TOKEN` through the shell environment.
 
 ## 🔒 Git Security
 
@@ -224,22 +218,9 @@ official-portfolio/
 
 ## 🚀 Deployment
 
-### **Frontend Deployment (Netlify)**
-1. **Connect Repository**: Link your GitHub repository to Netlify
-2. **Configure Build Settings** (or use the included `netlify.toml`):
-   ```
-   Base directory: frontend_react
-   Build command: npm run build
-   Publish directory: build
-   ```
-3. **Set Environment Variables** in Netlify dashboard:
-   ```
-   REACT_APP_SANITY_PROJECT_ID = your_project_id
-   REACT_APP_SANITY_DATASET = production  
-   REACT_APP_SANITY_API_VERSION = 2022-02-01
-   REACT_APP_SANITY_TOKEN = your_token
-   ```
-4. **Deploy**: Automatic CI/CD on push to main branch
+### Portfolio V2 on Netlify
+
+The root `netlify.toml` publishes `portfolio-v2/` directly from the repository root. V2 is a static site and needs no build command or Sanity credentials. To preview locally, run `python -m http.server 4174 --bind 127.0.0.1 --directory portfolio-v2` from the repository root.
 
 ### **Alternative: Vercel Deployment**
 1. Connect your GitHub repository to Vercel

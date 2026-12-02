@@ -7,7 +7,6 @@ export const client = sanityClient({
   dataset: process.env.REACT_APP_SANITY_DATASET || "production",
   useCdn: process.env.NODE_ENV === 'production', // Use CDN in production, disable in development
   apiVersion: process.env.REACT_APP_SANITY_API_VERSION || "2022-02-01",
-  token: process.env.REACT_APP_SANITY_TOKEN, // Use environment variable for token
   withCredentials: false, // Prevent CORS credential issues
 });
 
